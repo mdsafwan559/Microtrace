@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microtrace | Understand and reduce microplastic pollution</title>
+<meta name="description" content="Learn about microplastic pollution, find ways to reduce and re-use plastic, and report plastic waste in your area.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Microtrace">
+<meta property="og:description" content="Learn about microplastic pollution, find ways to reduce and re-use plastic, and report plastic waste in your area.">
+<meta name="theme-color" content="#08303F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2308303F'/%3E%3Ccircle cx='12' cy='18' r='5' fill='%23D6336C'/%3E%3Cpath d='M18 7l7 4-5 5z' fill='%23F2A33A'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Microtrace is an awareness website about microplastic pollution. It explains what microplastics are, how to reduce and reuse plastic, lets visitors report plastic waste with a photo, lists small business ideas, and shows a sample microplastic-use range for each area. Similar to an environmental education and citizen-reporting site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#F3F7F7;--surface:#FFFFFF;--ink:#0A2633;--mute:#4B6370;--line:#D3E0E2;--sea:#0F6B76;--sea-ink:#FFFFFF;--deep:#08303F;--sun:#F2A33A;--hot:#C22A5F;--ok:#1C7348}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081B24;--surface:#0E2733;--ink:#E6F0F2;--mute:#9BB4BE;--line:#21414F;--sea:#56C4D1;--sea-ink:#05222A;--deep:#05141B;--hot:#FF85AE;--ok:#72D4A3}}
+:root[data-theme="dark"]{--bg:#081B24;--surface:#0E2733;--ink:#E6F0F2;--mute:#9BB4BE;--line:#21414F;--sea:#56C4D1;--sea-ink:#05222A;--deep:#05141B;--hot:#FF85AE;--ok:#72D4A3}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{font-family:'Bricolage Grotesque','Instrument Sans',sans-serif;line-height:1.1;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px)}
+h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:16px}
+h3{font-size:21px;margin-bottom:8px;letter-spacing:-.01em}
+p{margin:0 0 14px;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.lead{font-size:19px;color:var(--mute);max-width:56ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;position:relative}
+.logo{font:700 23px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+.links{display:flex;align-items:center;gap:26px;font-weight:500;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);padding:8px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a[aria-current]{color:var(--ink);border-color:var(--sea)}
+.links a.cta{background:var(--sea);color:var(--sea-ink);padding:9px 18px;border-radius:8px;border:0}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 14px;font:600 15px 'Instrument Sans',sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--sea);color:var(--sea-ink);border:1.5px solid transparent;border-radius:8px;padding:13px 24px;font:600 16px 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.sun{background:var(--sun);color:#2A1600}
+.btn.ghost{background:none;color:#fff;border-color:#4C7889}
+.hero{background:var(--deep);color:#fff;padding:88px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero .lead{color:#BCD5DE;margin:22px 0 32px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.tray{justify-self:center;width:100%;max-width:450px;margin:0}
+#specimen{width:100%;height:auto;display:block}
+#specimen .p{transition:opacity .3s}
+.kinds{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.kinds button{background:none;border:1px solid #2F5A6B;color:#BCD5DE;border-radius:99px;padding:7px 16px;font:500 14px 'Instrument Sans',sans-serif;cursor:pointer}
+.kinds button[aria-pressed="true"]{background:#fff;color:#08303F;border-color:#fff}
+#kindtext{text-align:center;color:#BCD5DE;font-size:15px;min-height:50px;margin:12px 0 0}
+section.s{padding:96px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.rows li{display:grid;grid-template-columns:40px 1fr;gap:18px;border-bottom:1px solid var(--line);padding:20px 0}
+.rows svg{width:32px;height:32px;fill:none;stroke:var(--sea);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rows b{display:block}
+.rows span{color:var(--mute)}
+.plain li{display:block;padding:16px 0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.facts>div{border-top:3px solid var(--sea);padding-top:18px}
+.facts>div:nth-child(2){border-color:var(--sun)}.facts>div:nth-child(3){border-color:var(--hot)}
+.facts p{color:var(--mute);margin:0}
+.impact{margin-top:80px}
+form{display:grid;gap:18px;margin-top:28px}
+label,.flabel{font-weight:600;font-size:15px;display:grid;gap:7px}
+input,select,textarea{font:400 16px 'Instrument Sans',sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input[type=file]{padding:10px;border-style:dashed}
+input::file-selector-button{font:600 14px 'Instrument Sans',sans-serif;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;margin-right:12px;cursor:pointer}
+#preview{display:none;max-height:200px;max-width:100%;border-radius:8px;margin-top:-6px}
+.err{color:var(--hot);font-weight:600;margin:0}.err:empty{display:none}
+.ok{color:var(--ok);font-weight:600;margin:0}.ok:empty{display:none}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.log{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px}
+#reports{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+#reports li{display:grid;grid-template-columns:76px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+#reports img,.noimg{width:76px;height:76px;object-fit:cover;border-radius:6px;background:var(--line)}
+.empty{color:var(--mute);margin:12px 0 0;padding:36px 20px;text-align:center;border:1.5px dashed var(--line);border-radius:10px}
+.tablebox{margin-top:36px;border-top:1px solid var(--ink)}
+.biz{width:100%;border-collapse:collapse}
+.biz th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:14px 24px 14px 0;border-bottom:1px solid var(--line)}
+.biz td{padding:22px 24px 22px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.biz td:first-child{font:700 20px/1.3 'Bricolage Grotesque',sans-serif;width:28%}
+.biz td:nth-child(3){color:var(--mute);width:32%}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px}
+.result{font:700 clamp(30px,4vw,44px)/1.2 'Bricolage Grotesque',sans-serif;margin:0 0 4px}
+.bars{list-style:none;margin:22px 0 0;padding:0}
+.bars button{display:grid;grid-template-columns:112px 1fr 56px;gap:14px;align-items:center;width:100%;background:none;border:0;border-radius:8px;padding:9px 8px;color:var(--ink);font:500 15px 'Instrument Sans',sans-serif;text-align:left;cursor:pointer}
+.bars button:hover,.bars button[aria-pressed="true"]{background:var(--surface)}
+.bars button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--sea);font-weight:600}
+.track{position:relative;height:12px;border-radius:6px;background:var(--line)}
+.seg{position:absolute;top:0;bottom:0;border-radius:6px}
+.Low{background:var(--sea)}.Moderate{background:var(--sun)}.High{background:var(--hot)}
+.num{font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:18px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.note{font-size:15px;border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin-top:24px;color:var(--mute)}
+.about p{max-width:60ch}
+footer{background:var(--deep);color:#BCD5DE;padding:56px 0 32px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer .logo{color:#fff;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer ul a:hover{text-decoration:underline}
+footer .end{border-top:1px solid #1E4555;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1000px){
+.menu{display:block}
+.links{display:none;position:absolute;left:0;right:0;top:70px;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line)}
+.links.open{display:flex}
+.links a{padding:13px 0;border-bottom:1px solid var(--line)}
+.links a.cta{margin-top:14px;text-align:center}}
+@media (max-width:860px){
+section.s{padding:64px 0}.hero{padding:56px 0}
+.hero .wrap,.split,.facts{grid-template-columns:1fr;gap:40px}
+.facts{gap:28px}
+footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}
+.biz thead{display:none}
+.biz,.biz tbody,.biz tr,.biz td{display:block;width:100%}
+.biz tr{padding:20px 0;border-bottom:1px solid var(--line)}
+.biz td,.biz td:first-child,.biz td:nth-child(3){border:0;padding:0 0 6px;width:100%}
+.biz td:nth-child(3)::before{content:"To start: ";font-weight:600;color:var(--ink)}}
+@media (max-width:480px){.wrap{padding:0 18px}.panel,.log{padding:18px}.bars button{grid-template-columns:98px 1fr 48px;gap:10px;padding:9px 4px}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="17" r="4.5" fill="#D6336C"/><path d="M19 8l5 3-4 4z" fill="#F2A33A"/><path d="M18 23q3-5 7-3" fill="none" stroke="#2AA5B5" stroke-width="2.5" stroke-linecap="round"/></svg>Microtrace</a><button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links"><a href="#learn">What it is</a><a href="#reduce">Reduce</a><a href="#reuse">Re-use</a><a href="#business">Business ideas</a><a href="#area">Area range</a><a href="#about">About</a><a class="cta" href="#report">Report waste</a></div></div></nav>
+
+<header class="hero" id="top"><div class="wrap"><div>
+<h1>Trace microplastics from the source to the shore.</h1>
+<p class="lead">Learn where tiny plastic pieces come from, report plastic waste near you, and explore plastic use by area.</p>
+<div class="actions"><a class="btn sun" href="#report">Report plastic waste</a><a class="btn ghost" href="#area">Check my area</a></div></div>
+<figure class="tray"><svg id="specimen" viewBox="0 0 520 520" role="img" aria-label="Illustration of a sample tray holding plastic fragments, fibres and beads"></svg>
+<div class="kinds" role="group" aria-label="Highlight a type of microplastic"><button type="button" data-k="f" aria-pressed="false">Fragments</button><button type="button" data-k="i" aria-pressed="false">Fibres</button><button type="button" data-k="b" aria-pressed="false">Beads</button></div>
+<p id="kindtext" aria-live="polite">Choose a type to pick it out of the sample.</p></figure></div></header>
+
+<main id="main">
+<section class="s" id="learn"><div class="wrap">
+<div class="split"><div><h2>What microplastics are, and where they come from</h2>
+<p class="lead">Microplastics are plastic pieces smaller than 5 mm. Some are made that small. Most are fragments that break off larger plastic.</p>
+<p>Once released they travel through drains, rivers, soil and air, and they do not break down for a very long time.</p></div>
+<ul class="rows"><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 5l-7 5 3 5 3-2v14h12V13l3 2 3-5-7-5q-5 5-10 0z"/></svg><div><b>Washing synthetic clothes</b><span>Polyester and nylon shed fibres in every wash.</span></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="4"/><path d="M16 4v8M16 20v8M4 16h8M20 16h8"/></svg><div><b>Tyres and roads</b><span>Tyre wear sheds particles that rain washes into drains.</span></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18l-2 17H9zM12 14V9a4 4 0 018 0v5"/></svg><div><b>Packaging and bags</b><span>Sun, heat and rubbing crumble bottles, bags and wrappers.</span></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 13h10v14a2 2 0 01-2 2h-6a2 2 0 01-2-2zM14 13V7h4v6M12 7h8"/></svg><div><b>Personal care products</b><span>Some scrubs and cosmetics contain plastic beads.</span></div></li></ul></div>
+<div class="impact"><h2>Impact on the environment</h2>
+<div class="facts"><div><h3>Water and wildlife</h3><p>Fish, shellfish and birds swallow plastic pieces and can be harmed by them.</p></div><div><h3>Soil and food</h3><p>Particles reach farmland and the food chain, and can carry chemicals with them.</p></div><div><h3>People</h3><p>Microplastics have been found in drinking water and food. Their health effects are still being studied.</p></div></div></div></div></section>
+
+<section class="s alt" id="reduce"><div class="wrap split"><div><h2>How to reduce microplastic pollution</h2><p class="lead">Small habits add up, because every piece of plastic kept out of the drain is one that cannot break up later.</p></div><ul class="rows plain"><li><b>Use less single-use plastic</b><span>Carry a cloth or jute bag and a refillable bottle.</span></li><li><b>Wash laundry gently</b><span>Use cold water, full loads and a fibre-catching bag for synthetics.</span></li><li><b>Choose natural fibres</b><span>Cotton, jute and linen shed no plastic.</span></li><li><b>Never burn or dump plastic</b><span>Put it in a bin or hand it to a collector so it does not reach rivers.</span></li><li><b>Check product labels</b><span>Skip scrubs that list polyethylene or polypropylene.</span></li></ul></div></section>
+
+<section class="s" id="reuse"><div class="wrap split"><div><h2>Re-use plastic before it becomes waste</h2><p class="lead">The longer a container stays in use, the fewer new ones are needed and thrown away.</p></div><ul class="rows plain"><li><b>Refill, don’t rebuy</b><span>Reuse bottles and jars for water, oil and storage.</span></li><li><b>Repair and repurpose</b><span>Turn tubs into planters and old buckets into storage.</span></li><li><b>Share and buy second-hand</b><span>Pass on items instead of throwing them away.</span></li><li><b>Sort what you can’t reuse</b><span>Clean, dry plastic is much easier for collectors to recycle.</span></li></ul></div></section>
+
+<section class="s alt" id="report"><div class="wrap split"><div><h2>Report plastic waste</h2><p class="lead">Spotted plastic dumped on a riverbank, road or field? Add a photo and a short description.</p>
+<form id="rf" novalidate><label>Photo (optional)<input type="file" id="photo" accept="image/*"></label><img id="preview" alt="Preview of your photo">
+<label>Area<select id="rarea"></select></label>
+<label>Description<textarea id="desc" maxlength="500" placeholder="What did you see, and where exactly?"></textarea></label>
+<p class="err" id="err" role="alert"></p><p class="ok" id="ok" role="status"></p><button class="btn" type="submit">Add report</button>
+<p class="hint">Reports are shown on this page only. They are not sent to any authority or saved.</p></form></div>
+<div class="log"><h3>Recent reports</h3><ul id="reports"></ul><p class="empty" id="none">No reports yet. Add the first one and it will appear here.</p></div></div></section>
+
+<section class="s" id="business"><div class="wrap"><h2>Business ideas that cut microplastics</h2><p class="lead">Five small businesses that keep plastic in use and out of the water.</p>
+<div class="tablebox"><table class="biz"><thead><tr><th>Idea</th><th>What it does</th><th>What you need to start</th></tr></thead><tbody><tr><td>Plastic collection point</td><td>Buys sorted plastic from households and sells it on to recyclers.</td><td>A small space, scales and a recycler contract.</td></tr><tr><td>Refill shop</td><td>Sells soap, oil and detergent by weight in returnable containers.</td><td>Bulk suppliers, dispensers and clean containers.</td></tr><tr><td>Laundry fibre filters</td><td>Sells washing bags and filters that catch fibres from synthetic clothes.</td><td>A supplier or a local tailor, plus simple instructions.</td></tr><tr><td>Jute packaging</td><td>Makes bags and wrapping from jute as a replacement for plastic.</td><td>Jute fabric, tailors and shop partners.</td></tr><tr><td>Upcycled plastic products</td><td>Turns clean plastic waste into pavers, planters and furniture.</td><td>Shredding and moulding equipment and a steady supply of waste.</td></tr></tbody></table></div></div></section>
+
+<section class="s alt" id="area"><div class="wrap split"><div><h2>Check plastic use in your area</h2><p class="lead">Pick an area to see its estimated range of microplastic use on a scale of 0 to 100.</p>
+<label>Area<select id="asel"></select></label>
+<p class="note">These ranges are sample values for demonstration. They are not measurements and should not be quoted.</p></div>
+<div class="panel"><div aria-live="polite"><div class="result" id="ares">All areas</div><p style="color:var(--mute);margin:0" id="aname">Sample ranges. Select a row to see its level.</p></div>
+<ul class="bars" id="bars"></ul>
+<div class="key"><span><i class="Low"></i>Low</span><span><i class="Moderate"></i>Moderate</span><span><i class="High"></i>High</span></div></div></div></section>
+
+<section class="s about" id="about"><div class="wrap split"><div><h2>About Microtrace</h2><p class="lead">Microtrace makes microplastic pollution easier to see and gives people practical ways to cut it.</p></div>
+<div><p>The site brings together learning, action and reporting in one place. You can learn what microplastics are, change everyday habits, report plastic waste, and look at plastic use by area.</p><p>Area figures are sample data until real measurements are added. Reports added on this page stay on this page and are not saved.</p></div></div></section>
+</main>
+
+<footer><div class="wrap"><div class="cols"><div><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="17" r="4.5" fill="#D6336C"/><path d="M19 8l5 3-4 4z" fill="#F2A33A"/><path d="M18 23q3-5 7-3" fill="none" stroke="#2AA5B5" stroke-width="2.5" stroke-linecap="round"/></svg>Microtrace</a><p>Trace it. Reduce it. Re-use it.</p></div>
+<ul><li><a href="#learn">What it is</a></li><li><a href="#reduce">Reduce</a></li><li><a href="#reuse">Re-use</a></li><li><a href="#about">About</a></li></ul>
+<ul><li><a href="#report">Report waste</a></li><li><a href="#business">Business ideas</a></li><li><a href="#area">Area range</a></li></ul></div>
+<div class="end"><span>© <span id="year">2026</span> Microtrace</span><a href="#top">Back to top</a></div></div></footer>
+<script>
+var A=[["Dhaka",70,85],["Chattogram",55,70],["Khulna",40,55],["Rajshahi",30,45],["Barishal",35,50],["Sylhet",25,40],["Rangpur",20,35],["Mymensingh",30,45]];
+var $=function(i){return document.getElementById(i)};
+function opts(el){el.innerHTML='<option value="">Select an area</option>'+A.map(function(a,i){return '<option value="'+i+'">'+a[0]+'</option>'}).join('')}
+var asel=$('asel'),rarea=$('rarea');opts(asel);opts(rarea);
+function band(a){var m=(a[1]+a[2])/2;return m<34?'Low':m<67?'Moderate':'High'}
+$('bars').innerHTML=A.map(function(a,i){return '<li><button type="button" data-i="'+i+'" aria-pressed="false" aria-label="'+a[0]+', '+a[1]+' to '+a[2]+', '+band(a)+'"><span>'+a[0]+'</span><span class="track"><span class="seg '+band(a)+'" style="left:'+a[1]+'%;width:'+(a[2]-a[1])+'%"></span></span><span class="num">'+a[1]+'–'+a[2]+'</span></button></li>'}).join('');
+function show(v){
+ asel.value=v;
+ document.querySelectorAll('#bars button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.i===v)});
+ if(v===''){$('ares').textContent='All areas';$('aname').textContent='Sample ranges. Select a row to see its level.';return}
+ var a=A[v];$('ares').textContent=a[0]+': '+band(a);$('aname').textContent='Sample range '+a[1]+' to '+a[2]+' out of 100';
+}
+asel.addEventListener('change',function(){show(this.value)});
+$('bars').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.i)});
+
+var menu=$('menu'),links=$('links');
+function setMenu(o){links.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)}
+menu.addEventListener('click',function(){setMenu(!links.classList.contains('open'))});
+links.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){setMenu(false);menu.focus()}});
+
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+  links.querySelectorAll('a:not(.cta)').forEach(function(a){if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})})},{rootMargin:'-45% 0px -50% 0px'});
+ document.querySelectorAll('header,section').forEach(function(s){io.observe(s)});
+}
+
+var photo=$('photo'),preview=$('preview');
+function clearPreview(){preview.style.display='none';preview.removeAttribute('src')}
+photo.addEventListener('change',function(){
+ var f=photo.files[0];$('err').textContent='';clearPreview();if(!f)return;
+ if(f.type.indexOf('image/')!==0){$('err').textContent='Choose an image file.';photo.value='';return}
+ preview.src=URL.createObjectURL(f);preview.style.display='block';
+});
+$('rf').addEventListener('input',function(){$('ok').textContent=''});
+$('rf').addEventListener('submit',function(e){
+ e.preventDefault();
+ var d=$('desc').value.trim(),ar=rarea.value,f=photo.files[0],err=$('err');$('ok').textContent='';
+ if(ar===''){err.textContent='Choose the area where you saw the waste.';rarea.focus();return}
+ if(d.length<10){err.textContent='Add a short description of at least 10 characters.';$('desc').focus();return}
+ err.textContent='';
+ var li=document.createElement('li'),im;
+ if(f){im=document.createElement('img');im.alt='Photo from the report';im.src=URL.createObjectURL(f)}else{im=document.createElement('div');im.className='noimg'}
+ var t=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p'),n=new Date();
+ b.textContent=A[ar][0]+', '+n.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});p.textContent=d;p.style.margin='2px 0 0';t.appendChild(b);t.appendChild(p);
+ li.appendChild(im);li.appendChild(t);$('reports').prepend(li);
+ $('none').style.display='none';this.reset();clearPreview();$('ok').textContent='Report added to the list.';
+});
+$('year').textContent=new Date().getFullYear();
+
+(function(){var s=7,r=function(){s=(s*9301+49297)%233280;return s/233280},C=['#F2A33A','#FF7AA8','#4FC3D2','#F2D94E','#9B8CFF','#FFFFFF'];
+var h='<circle cx="260" cy="260" r="248" fill="#0D3C50" stroke="#4C7889" stroke-width="2"/><circle cx="260" cy="260" r="228" fill="none" stroke="#2A647A" stroke-width="10" stroke-dasharray="1.5 22.4"/>';
+for(var i=0;i<66;i++){var a=i*2.39996,d=Math.sqrt((i+.5)/66)*200,x=260+Math.cos(a)*d+(r()-.5)*14,y=260+Math.sin(a)*d+(r()-.5)*14,c=C[i%6],k=['f','i','b'][Math.floor(r()*3)],g;
+ if(k==='b'){g='<circle r="'+(4+r()*6).toFixed(1)+'" fill="'+c+'"/>'}
+ else if(k==='i'){var w=12+r()*12;g='<path d="M'+(-w)+' 0Q'+(-w/3)+' '+(-w)+' 0 0T'+w+' '+(r()*8-4).toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/>'}
+ else{var q=[],n=4+Math.floor(r()*3),R=8+r()*8;for(var j=0;j<n;j++){var an=j/n*6.283,m=R*(.5+r()*.7);q.push((Math.cos(an)*m).toFixed(1)+','+(Math.sin(an)*m).toFixed(1))}g='<polygon points="'+q.join(' ')+'" fill="'+c+'"/>'}
+ h+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+Math.floor(r()*360)+')"><g class="p" data-k="'+k+'">'+g+'</g></g>'}
+$('specimen').innerHTML=h})();
+var TEXT={f:'Fragments break off bottles, bags and other larger plastic.',i:'Fibres shed from synthetic clothes such as polyester and nylon.',b:'Beads are made small, for example for some scrubs and cosmetics.'};
+document.querySelector('.kinds').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('aria-pressed')==='true'?'':b.dataset.k;
+ this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k)});
+ document.querySelectorAll('#specimen .p').forEach(function(p){p.style.opacity=!k||p.dataset.k===k?1:.12});
+ $('kindtext').textContent=k?TEXT[k]:'Choose a type to pick it out of the sample.';
+});
+</script>
+</body>
+</html>
